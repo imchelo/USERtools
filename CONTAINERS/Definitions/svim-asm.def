@@ -1,0 +1,50 @@
+Bootstrap: docker
+From: python:3.10-slim
+
+%labels
+    Maintainer Ivo Chelo
+    Software svim-asm
+    Description "Container for SVIM-asm structural variant caller"
+
+%environment
+    export LC_ALL=C
+    export LANG=C
+
+%post
+    set -e
+
+    ################################
+    # System dependencies
+    ################################
+    apt-get update && apt-get install -y \
+        build-essential \
+        gcc \
+        g++ \
+        git \
+        && rm -rf /var/lib/apt/lists/*
+
+    ################################
+    # Upgrade pip
+    ################################
+    pip install --upgrade pip
+
+    ################################
+    # Install svim-asm from GitHub
+    ################################
+    git clone https://github.com/eldariont/svim-asm.git
+    cd svim-asm
+    pip install --no-cache-dir .
+
+    ################################
+    # Sanity check
+    ################################
+    svim-asm --help > /dev/null
+
+%runscript
+    exec svim-asm "$@"
+
+%help
+    SVIM-asm container.
+
+    Example:
+      singularity exec svim-asm.sif svim-asm --help
