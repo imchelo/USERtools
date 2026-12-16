@@ -1,1 +1,15 @@
-Containers/*.sif
+
+# Apptainer / Singularity container images
+*.sif
+
+# Temporary and intermediate files
+*.tmp
+*.log
+*.out
+*.err
+
+# Editor and operating system files
+*~
+.DS_Store
+.vscode/
+
